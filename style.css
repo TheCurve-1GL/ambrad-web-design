@@ -177,6 +177,7 @@ footer ul{list-style:none;display:grid;gap:6px}
 .hlogos{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 26px}
 .hlogos img{height:66px;width:auto;background:#fff;border-radius:10px;padding:6px 10px;box-shadow:0 3px 12px rgba(18,82,92,.08)}
 .fallback{background:var(--teal-l);border-radius:12px;padding:14px;display:grid;gap:8px;font-size:14px}
+.fallback[hidden]{display:none}
 .fallback textarea{min-height:120px;font-size:13px}
 [aria-invalid="true"]{border-color:#c0392b}
 /* mobile bar */
