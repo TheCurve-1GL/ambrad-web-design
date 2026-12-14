@@ -47,7 +47,7 @@
       <img src="img/headshot.jpg" alt="Mr Ananth Vijendren, Consultant ENT Surgeon, smiling, in a grey suit">
       <a class="rating" href="https://www.doctify.com/uk/specialist/mr-ananth-vijendren" target="_blank" rel="noopener">
         <strong>4.93</strong>
-        <span><span class="stars" aria-hidden="true">★★★★★</span><small>85 verified reviews on Doctify</small></span>
+        <span><span class="stars" aria-hidden="true">★★★★★</span><small>95 verified reviews on Doctify</small></span>
       </a>
     </div>
   </div>
@@ -89,7 +89,7 @@
       <p>Mr Vijendren qualified from the University of Southampton and trained in ENT in the East of England, finishing six months ahead of schedule. He then won the Otology and Hearing Implant fellowship at Addenbrooke's Hospital, Cambridge, gaining further experience in complex ear surgery, hearing reconstruction and cochlear implants.</p>
       <p>Since 2019 he has worked at East and North Hertfordshire NHS Trust, where he leads the hearing and balance service and the transnasal oesophagoscopy service at Lister Hospital. He's also a core member of the regional facial palsy clinic, working alongside plastic surgeons and eye surgeons.</p>
       <p>He's often described as organised, efficient and a compassionate communicator. He believes in evidence-based medicine, tailored to each patient, with real respect for your choices.</p>
-      <div class="creds"><span>Southampton graduate</span><span>Addenbrooke's fellowship</span><span>PhD</span><span>Leads hearing and balance service</span><span>Facial palsy team</span></div>
+      <div class="creds"><span>Southampton graduate</span><span>Addenbrooke's fellowship</span><span>PhD</span><span>GMC 7042604</span><span>Leads hearing and balance service</span><span>Facial palsy team</span></div>
       <div class="members"><small>Member of</small><img src="img/gmc.jpg" alt="General Medical Council"><img src="img/rcs.jpg" alt="Royal College of Surgeons"><img src="img/entuk.jpg" alt="ENT UK"><img src="img/bma.jpg" alt="British Medical Association"></div>
     </div>
   </div>
@@ -159,7 +159,7 @@
   <div class="wrap">
     <div class="revhead">
       <div><span class="tag">Patient reviews</span><h2 id="rev-h">What patients say</h2></div>
-      <a class="score" href="https://www.doctify.com/uk/specialist/mr-ananth-vijendren" target="_blank" rel="noopener"><strong>4.93</strong><span><span class="stars" aria-hidden="true">★★★★★</span><small>85 verified reviews on Doctify</small></span></a>
+      <a class="score" href="https://www.doctify.com/uk/specialist/mr-ananth-vijendren" target="_blank" rel="noopener"><strong>4.93</strong><span><span class="stars" aria-hidden="true">★★★★★</span><small>95 verified reviews on Doctify</small></span></a>
     </div>
     <div class="reviews">
       <figure class="review"><span class="stars" aria-hidden="true">★★★★★</span><p>"From the initial consultation to diagnosis, explaining all of the options available to me, through to surgery, and post surgery Mr Vijendren was faultless."</p><small>March 2025</small></figure>
@@ -250,11 +250,11 @@
       <span class="tag">Book a consultation</span>
       <h2 id="con-h">We'd love to hear from you</h2>
       <p class="intro">Tell us a little about what's troubling you and we'll get back to you to arrange an appointment at the clinic that suits you best.</p>
-      <span class="slot">Appointments phone number here</span>
-      <a class="bigline" href="mailto:entvijendren@outlook.com">entvijendren@outlook.com</a>
-      <p class="meta">Clinic days and times vary by hospital. <span class="slot" style="font-size:13px;padding:4px 8px">Your clinic times here</span></p>
+      <a class="bigline" href="mailto:entvijendren@outlook.com">✉ entvijendren@outlook.com</a>
+      <p class="meta">Prefer to phone? Call the appointments team at the hospital of your choice and ask to see Mr Vijendren. Clinic days vary by hospital, and we'll confirm the next available appointment when you get in touch.</p>
+      <p class="meta"><a href="#clinics" style="color:#fff;font-weight:700">See his clinic locations →</a></p>
     </div>
-    <form action="mailto:entvijendren@outlook.com" method="post" enctype="text/plain">
+    <form id="enq" action="mailto:entvijendren@outlook.com" method="post" enctype="text/plain" novalidate>
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Email or phone<input name="contact" autocomplete="email" required></label>
       <label>My enquiry is about
@@ -268,8 +268,34 @@
       </label>
       <label>Message<textarea name="message" placeholder="A short note about your symptoms or question"></textarea></label>
       <button class="btn" type="submit">Send enquiry</button>
-      <small>Please don't include detailed medical history here. We'll only use your details to reply to your enquiry.</small>
+      <small>Please don't include detailed medical history here. We'll only use your details to reply to your enquiry. See our <a href="privacy.html">privacy notice</a>.</small>
+      <div id="enq-fallback" class="fallback" hidden>
+        <b>Your email app should now open with your message ready to send.</b>
+        <p>If nothing happened, copy your message below and email it to <a href="mailto:entvijendren@outlook.com">entvijendren@outlook.com</a>.</p>
+        <textarea id="enq-copy" readonly aria-label="Your message, ready to copy"></textarea>
+        <button type="button" class="btn" id="enq-copybtn">Copy message</button>
+      </div>
     </form>
+<script>
+(function(){
+  var f=document.getElementById('enq'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=f.name.value.trim(), c=f.contact.value.trim();
+    if(!n||!c){ (n?f.contact:f.name).focus(); (n?f.contact:f.name).setAttribute('aria-invalid','true'); return; }
+    var subj='Appointment enquiry: '+f.enquiry.value;
+    var body='Name: '+n+'\nEmail or phone: '+c+'\nEnquiry: '+f.enquiry.value+'\n\n'+f.message.value.trim();
+    document.getElementById('enq-copy').value='To: entvijendren@outlook.com\nSubject: '+subj+'\n\n'+body;
+    document.getElementById('enq-fallback').hidden=false;
+    window.location.href='mailto:entvijendren@outlook.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  });
+  document.getElementById('enq-copybtn').addEventListener('click',function(){
+    var ta=document.getElementById('enq-copy'); ta.select();
+    if(navigator.clipboard){navigator.clipboard.writeText(ta.value);} else {document.execCommand('copy');}
+    this.textContent='Copied';
+  });
+})();
+</script>
   </div>
 </section>
 
@@ -281,7 +307,7 @@
     <div>
       <img src="img/logo.png" alt="Ananth Vijendren ENT">
       <p>Mr Ananth Vijendren BM FRCS (ORL-HNS) PhD<br>Consultant Otologist and ENT Surgeon</p>
-      <p style="margin-top:8px"><span class="slot" style="font-size:12px;padding:3px 8px">GMC number here</span></p>
+      <p style="margin-top:8px">GMC number 7042604</p>
     </div>
     <div>
       <h4>Contact</h4>
@@ -292,7 +318,7 @@
         <li><a href="reviews.html">All reviews</a></li>
         <li><a href="fees.html">Fees and insurance</a></li>
         <li><a href="research.html">Research and teaching</a></li>
-        <li><a href="index.html#privacy">Privacy notice</a></li>
+        <li><a href="privacy.html">Privacy notice</a></li>
       </ul>
     </div>
     <div>
