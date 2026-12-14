@@ -256,6 +256,7 @@
       <p class="meta"><a href="#clinics" style="color:#fff;font-weight:700">See his clinic locations →</a></p>
     </div>
     <form id="enq" action="mailto:entvijendren@outlook.com" method="post" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-5000px"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Email or phone<input name="contact" autocomplete="email" required></label>
       <label>My enquiry is about
@@ -270,6 +271,7 @@
       <label>Message<textarea name="message" placeholder="A short note about your symptoms or question"></textarea></label>
       <button class="btn" type="submit">Send enquiry</button>
       <small>Please don't include detailed medical history here. We'll only use your details to reply to your enquiry. See our <a href="privacy.html">privacy notice</a>.</small>
+      <div id="enq-ok" class="fallback" hidden role="status"><b>Thank you, your enquiry has been sent.</b><p>We'll reply as soon as we can.</p></div>
       <div id="enq-fallback" class="fallback" hidden>
         <b>Your email app should now open with your message ready to send.</b>
         <p>If nothing happened, copy your message below and email it to <a href="mailto:entvijendren@outlook.com">entvijendren@outlook.com</a>.</p>
@@ -279,16 +281,28 @@
     </form>
 <script>
 (function(){
+  // Paste the Formspree form ID here (the part after /f/ in the endpoint). Empty = email-app fallback.
+  var FORMSPREE_ID='';
   var f=document.getElementById('enq'); if(!f) return;
+  function fallback(subj,body){
+    document.getElementById('enq-copy').value='To: entvijendren@outlook.com\nSubject: '+subj+'\n\n'+body;
+    document.getElementById('enq-fallback').hidden=false;
+    window.location.href='mailto:entvijendren@outlook.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var n=f.name.value.trim(), c=f.contact.value.trim();
     if(!n||!c){ (n?f.contact:f.name).focus(); (n?f.contact:f.name).setAttribute('aria-invalid','true'); return; }
+    if(f._gotcha.value) return;
     var subj='Appointment enquiry: '+f.enquiry.value;
     var body='Name: '+n+'\nEmail or phone: '+c+'\nEnquiry: '+f.enquiry.value+'\n\n'+f.message.value.trim();
-    document.getElementById('enq-copy').value='To: entvijendren@outlook.com\nSubject: '+subj+'\n\n'+body;
-    document.getElementById('enq-fallback').hidden=false;
-    window.location.href='mailto:entvijendren@outlook.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+    if(!FORMSPREE_ID){ fallback(subj,body); return; }
+    var btn=f.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Sending...';
+    var data=new FormData(f); data.append('_subject',subj);
+    fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',body:data,headers:{'Accept':'application/json'}})
+      .then(function(r){ if(!r.ok) throw new Error('send failed');
+        f.reset(); btn.textContent='Sent'; document.getElementById('enq-ok').hidden=false; })
+      .catch(function(){ btn.disabled=false; btn.textContent='Send enquiry'; fallback(subj,body); });
   });
   document.getElementById('enq-copybtn').addEventListener('click',function(){
     var ta=document.getElementById('enq-copy'); ta.select();
